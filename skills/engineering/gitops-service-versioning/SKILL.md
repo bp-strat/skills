@@ -80,3 +80,18 @@ When improving an implementation:
 
 Prefer narrow, truthful improvements over broad rewrites. The first goal is to make the registry accurate enough for operational decisions.
 
+## Bundled Script
+
+This skill includes `scripts/check-service-versions.py`, a generic reference implementation for producing a Markdown service version registry from GitOps deployment files.
+
+Use it when the repository does not already have a version audit script, or when a local implementation needs a small, dependency-free baseline:
+
+```bash
+python3 skills/engineering/gitops-service-versioning/scripts/check-service-versions.py --root . --output SERVICES_VERSIONS.md
+```
+
+For offline or fast local inventory only:
+
+```bash
+python3 skills/engineering/gitops-service-versioning/scripts/check-service-versions.py --root . --no-upstream
+```
