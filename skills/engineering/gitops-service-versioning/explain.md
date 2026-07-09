@@ -80,6 +80,46 @@ Um ponto importante: **upstream desconhecido não é "atualizado"**. Se não con
 
 Esta skill inclui uma versão genérica do script de checagem em `scripts/check-service-versions.py`. Ele pode ser usado como ponto de partida para gerar `SERVICES_VERSIONS.md` em repositórios que ainda não têm auditoria própria.
 
+## Como usar o script incluído
+
+Para gerar o registro no repositório atual:
+
+```bash
+python3 skills/engineering/gitops-service-versioning/scripts/check-service-versions.py \
+  --root . \
+  --output SERVICES_VERSIONS.md
+```
+
+Para fazer apenas inventário local, sem consultar Docker Hub ou GHCR:
+
+```bash
+python3 skills/engineering/gitops-service-versioning/scripts/check-service-versions.py \
+  --root . \
+  --output SERVICES_VERSIONS.md \
+  --no-upstream
+```
+
+Para auditar outro repositório a partir de fora dele:
+
+```bash
+python3 skills/engineering/gitops-service-versioning/scripts/check-service-versions.py \
+  --root /caminho/do/repositorio \
+  --output /tmp/SERVICES_VERSIONS.md \
+  --no-upstream
+```
+
+O script procura declarações de imagem em arquivos comuns de deploy, como templates Nomad, manifests e playbooks. A saída é uma tabela Markdown com:
+
+- serviço;
+- runtime;
+- imagem ou repositório;
+- versão local/desejada;
+- versão upstream;
+- status;
+- arquivo de origem.
+
+Quando um serviço tem múltiplas imagens, o script registra cada imagem separadamente. Quando encontra uma tag por digest (`@sha256`), marca como pinada por digest. Quando não consegue consultar upstream, usa status de upstream desconhecido em vez de assumir que o serviço está atualizado.
+
 ## O que a auditoria precisa verificar
 
 A auditoria deve responder:
