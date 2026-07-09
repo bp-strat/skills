@@ -1,0 +1,5 @@
+interface:
+  display_name: "GitOps Service Versioning"
+  short_description: "Audit pinned service versions and drift"
+  default_prompt: "Use $gitops-service-versioning to audit service image tags, registry coverage, and documentation drift."
+

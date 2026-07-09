@@ -1,0 +1,34 @@
+{
+  "name": "bpstrat-skills",
+  "version": "1.0.0",
+  "description": "BP STRAT reusable skills for engineering and operational workflows.",
+  "author": {
+    "name": "BP STRAT"
+  },
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "gitops",
+    "versioning",
+    "service-versioning",
+    "engineering",
+    "operations"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "BP STRAT Skills",
+    "shortDescription": "Reusable skills for engineering workflows.",
+    "longDescription": "Curated BP STRAT skill collection for technical delivery, operations, and governance.",
+    "developerName": "BP STRAT",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Audit GitOps service image tags and explain version drift."
+    ],
+    "brandColor": "#13294B"
+  }
+}
+
